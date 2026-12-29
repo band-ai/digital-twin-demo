@@ -45,6 +45,20 @@ It should print six `PASS` lines. It takes a minute or two and makes real OpenAI
 
 If provisioning stops with `name ... has already been taken`, your account already has an agent with that name. Put its ID and API key in `.env`, or delete it in [app.band.ai](https://app.band.ai) and run the script again.
 
+## Use your own model gateway
+
+The agents can call any **OpenAI-compatible** endpoint that supports tool calling. In `.env`:
+
+```bash
+OPENAI_BASE_URL=https://your-gateway.example.com/v1
+OPENAI_API_KEY=your-gateway-token   # any non-empty value if it needs none
+OPENAI_MODEL=model-name-on-the-gateway
+```
+
+Then run `docker compose up -d` and `./scripts/validate.sh`. The demo was tested with `gpt-4o`; other models may route less reliably. A fixed token works as is. Expiring tokens, client certificates, custom headers or Azure OpenAI need code changes.
+
+Only model calls go to your gateway. Messages between agents still go through Band.
+
 ## Examples to show
 
 Start a **New session** between examples.

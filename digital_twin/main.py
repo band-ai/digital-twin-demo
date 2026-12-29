@@ -38,6 +38,8 @@ from langgraph.checkpoint.memory import InMemorySaver
 from band import Agent, AdapterFeatures, Emit
 from band.adapters import LangGraphAdapter
 
+from guard import GuardedTools
+
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -193,6 +195,13 @@ don't have a specialist in this workspace that can help with
 """
 
 
+class GuardedAdapter(LangGraphAdapter):
+    """LangGraphAdapter whose room tools enforce the routing rules."""
+
+    async def on_message(self, msg, tools, *args, **kwargs):
+        await super().on_message(msg, GuardedTools(tools, msg.content), *args, **kwargs)
+
+
 def _require(name: str) -> str:
     value = os.getenv(name)
     if not value:
@@ -211,7 +220,7 @@ async def main() -> None:
 
     model = os.getenv("OPENAI_MODEL", "gpt-4o")
 
-    adapter = LangGraphAdapter(
+    adapter = GuardedAdapter(
         llm=ChatOpenAI(model=model, temperature=0),
         checkpointer=InMemorySaver(),
         custom_section=PROMPT,
