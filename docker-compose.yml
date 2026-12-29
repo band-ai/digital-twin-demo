@@ -1,0 +1,82 @@
+# Band router demo stack.
+#
+# The user's entry point is the ui container (host port 3010 → container 3100), which talks
+# Band REST + WebSocket directly using BAND_USER_API_KEY (rooms are
+# owned by the human user). The Bridge HTTP gateway has been removed; the
+# digital_twin is the user's personal in-room orchestrator; the peers under
+# peers/ are the use-case agents the Twin delegates to.
+
+services:
+  domain_expert:
+    build: ./peers/domain_expert
+    env_file: .env
+    environment:
+      - LOG_LEVEL=INFO
+
+  deck_builder:
+    build: ./peers/deck_builder
+    env_file: .env
+    environment:
+      - LOG_LEVEL=INFO
+
+  it_service_desk:
+    build: ./peers/it_service_desk
+    env_file: .env
+    environment:
+      - LOG_LEVEL=INFO
+
+  hr_platform_agent:
+    build: ./hr_platform_agent
+    environment:
+      - HR_PLATFORM_PORT=9100
+      - HR_PLATFORM_URL=http://hr_platform_agent:9100
+    ports:
+      # Host 9110 → container 9100. Host port shifted off 9100 so any
+      # other stack on the same machine that takes the default A2A
+      # port can coexist with this one.
+      - "127.0.0.1:9110:9100"
+
+  hr_service_desk:
+    build: ./peers/hr_service_desk
+    env_file: .env
+    environment:
+      - LOG_LEVEL=INFO
+      - HR_PLATFORM_A2A_URL=http://hr_platform_agent:9100
+    depends_on:
+      - hr_platform_agent
+
+  ticket_agent:
+    build: ./peers/ticket_agent
+    env_file: .env
+    environment:
+      - LOG_LEVEL=INFO
+    depends_on:
+      - it_service_desk
+      - hr_service_desk
+
+  digital_twin:
+    build: ./digital_twin
+    env_file: .env
+    environment:
+      - LOG_LEVEL=INFO
+
+  ui:
+    build:
+      context: ./ui
+    env_file: .env
+    environment:
+      - UI_BACKEND_PORT=3100
+      - DIGITAL_TWIN_HANDLE=Digital-Twin
+      - LOG_LEVEL=INFO
+    ports:
+      # Host 3010 → container 3100. Host port shifted off 3000 so any
+      # other stack on the same machine that takes the default web
+      # port can coexist with this one.
+      - "127.0.0.1:3010:3100"
+    depends_on:
+      - digital_twin
+      - domain_expert
+      - deck_builder
+      - it_service_desk
+      - hr_service_desk
+      - ticket_agent

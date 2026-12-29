@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in — Band</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="login.css?v=9">
+</head>
+<body>
+  <main class="login-shell">
+    <div class="login-card">
+      <div class="brand">
+        <img class="brand-logo" src="/assets/band-logo.svg" alt="band">
+      <span class="brand-tag">Runtime collaboration</span>
+      </div>
+      <h1>Sign in</h1>
+      <p class="muted">Demo sign-in. Nothing is checked or sent.</p>
+      <form id="login-form" autocomplete="off">
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" placeholder="demo@band.ai" autocomplete="off">
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" placeholder="••••••••" autocomplete="off">
+        </label>
+        <button type="submit">Sign in</button>
+      </form>
+      <p class="skip-row"><a href="/">Skip</a></p>
+    </div>
+  </main>
+  <script src="login.js?v=8" defer></script>
+</body>
+</html>

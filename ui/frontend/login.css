@@ -1,0 +1,29 @@
+:root {
+  --cream: #FFFBE6;
+  --ink: #272727;
+  --muted: rgba(39, 39, 39, 0.66);
+  --line: rgba(39, 39, 39, 0.16);
+  --wash: rgba(39, 39, 39, 0.05);
+  --navy: #002654; --red: #FE4549; --green: #00DF9F; --purple: #A178FF;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "DM Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--cream); color: var(--ink); font: 400 15px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+.brand-logo { height: 64px; margin: -15px -14px; width: auto; display: block; }
+.brand-tag { font-size: 13px; color: var(--muted); border-left: 1px solid var(--line); padding-left: 14px; }
+h1 { font-family: var(--display); font-weight: 700; line-height: 1.15; }
+
+.login-shell { min-height: 100%; display: grid; place-items: center; padding: 24px; }
+.login-card { width: 100%; max-width: 400px; padding: 36px 32px 28px; border: 1px solid var(--line); border-radius: 24px; }
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+h1 { margin: 0 0 6px; font-size: 28px; }
+.muted { color: var(--muted); margin: 0 0 22px; }
+form label { display: block; margin-bottom: 14px; }
+form label span { display: block; font-size: 13px; margin-bottom: 4px; }
+form input { width: 100%; font: 400 15px/1.4 var(--body); padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: transparent; color: var(--ink); }
+form input:focus { outline: none; border-color: var(--ink); }
+form button { width: 100%; margin-top: 10px; padding: 13px; background: var(--ink); color: var(--cream); font: 700 14px/1 var(--body); border: 0; border-radius: 999px; cursor: pointer; }
+.skip-row { margin: 18px 0 0; text-align: center; }
+.skip-row a { color: var(--muted); }

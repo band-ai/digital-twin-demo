@@ -1,0 +1,7 @@
+band-sdk==1.6.0
+band-client-rest==0.0.10
+phoenix-channels-python-client==0.4.4
+python-dotenv==1.2.5
+starlette==1.11.2
+uvicorn[standard]==0.58.0
+httpx==0.29.0

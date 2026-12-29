@@ -1,0 +1,5 @@
+band-sdk[a2a]==1.5.0
+band-client-rest==0.0.10
+a2a-sdk==0.3.26
+phoenix-channels-python-client==0.4.4
+python-dotenv==1.2.5
