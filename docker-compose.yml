@@ -1,4 +1,4 @@
-# Band router demo stack.
+# Band Digital Twin demo stack.
 #
 # The user's entry point is the ui container (host port 3010 → container 3100), which talks
 # Band REST + WebSocket directly using BAND_USER_API_KEY (rooms are

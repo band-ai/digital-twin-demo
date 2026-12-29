@@ -1,4 +1,4 @@
-# Band router demo
+# Band Digital Twin demo
 
 A chat app where your **Digital Twin** takes each request and hands it to the right specialist agent on [Band](https://band.ai). Specialists are discovered at runtime from their descriptions, so there is no hardcoded routing table.
 
@@ -27,8 +27,8 @@ All data (emails, tickets, HR tasks, the deck link) is **sample data**, so it is
 ## Set up
 
 ```bash
-git clone https://github.com/band-ai/band-router-demo.git
-cd band-router-demo
+git clone https://github.com/band-ai/digital-twin-demo.git
+cd digital-twin-demo
 
 cp .env.example .env          # fill in BAND_USER_API_KEY and OPENAI_API_KEY
 ./scripts/provision_agents.sh # registers six agents in your Band account
